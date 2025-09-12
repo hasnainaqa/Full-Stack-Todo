@@ -7,10 +7,7 @@ export default function App() {
   return (
     <Router>
       <Routes>
-        {/* Public route */}
         <Route path="/login" element={<Auth />} />
-
-        {/* Protected route */}
         <Route
           path="/"
           element={

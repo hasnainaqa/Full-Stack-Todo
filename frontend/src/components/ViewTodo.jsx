@@ -4,7 +4,6 @@ function ViewTodo({ todo, onClose }) {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-2xl shadow-2xl w-[500px] max-w-full p-8 relative">
-        {/* Close Button */}
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
@@ -12,11 +11,9 @@ function ViewTodo({ todo, onClose }) {
           ✕
         </button>
         <div className="flex justify-between ">
-          {/* Title */}
           <h2 className="text-2xl font-bold text-gray-800 mb-4">
             {todo.title}
           </h2>
-          {/* Status */}
           <span
             className={`inline-block mb-4 px-4 py-1.5 text-sm font-medium rounded-full shadow-sm ${
               todo.status === "completed"
@@ -27,10 +24,8 @@ function ViewTodo({ todo, onClose }) {
             {todo.status}
           </span>
         </div>
-        {/* Description */}
         <p className="text-gray-600 mb-4">{todo.description}</p>
 
-        {/* Date */}
         <p className="text-sm text-gray-500">
           Created on:{" "}
           {todo.date

@@ -10,11 +10,9 @@ export default function Todos() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [editingTodo, setEditingTodo] = useState(null);
   const [selectedTodo, setSelectedTodo] = useState(null);
-
   useEffect(() => {
     fetchTodos();
   }, []);
-
   const fetchTodos = async () => {
     try {
       const { data } = await API.get("/todos");
@@ -23,7 +21,6 @@ export default function Todos() {
       alert("Error fetching todos");
     }
   };
-
   const deleteTodo = async (id) => {
     try {
       await API.delete(`/todos/${id}`);
@@ -34,10 +31,8 @@ export default function Todos() {
   };
 
   return (
-    // <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100">
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-indigo-50 to-pink-50 p-10">
       <div className="max-w-4xl mx-auto bg-white shadow-2xl rounded-3xl p-10">
-        {/* Header */}
         <div className="flex justify-between items-center mb-10">
           <h2 className="text-4xl font-extrabold text-gray-900 tracking-tight">
             My Todos
