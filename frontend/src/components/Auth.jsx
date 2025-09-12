@@ -7,8 +7,7 @@ export default function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLogin, setIsLogin] = useState(true);
-  const navigate = useNavigate(); // initialize
-
+  const navigate = useNavigate();
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -62,7 +61,8 @@ export default function Auth() {
 
           <button
             type="submit"
-            className="w-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white py-3 rounded-xl font-semibold hover:opacity-90 transition">
+            className="w-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white py-3 rounded-xl font-semibold hover:opacity-90 transition"
+          >
             {isLogin ? "Login" : "Signup"}
           </button>
         </form>
@@ -71,7 +71,8 @@ export default function Auth() {
           {isLogin ? "Don’t have an account?" : "Already have an account?"}{" "}
           <button
             onClick={() => setIsLogin(!isLogin)}
-            className="text-indigo-600 font-medium hover:underline">
+            className="text-indigo-600 font-medium hover:underline"
+          >
             {isLogin ? "Sign Up" : "Login"}
           </button>
         </p>

@@ -1,4 +1,4 @@
-import {jwtDecode} from "jwt-decode";
+import { jwtDecode } from "jwt-decode";
 
 export const isUserLoggedIn = () => {
   const token = localStorage.getItem("token");
@@ -16,7 +16,6 @@ export const isUserLoggedIn = () => {
     return false;
   }
 };
-
 
 export const logout = () => {
   localStorage.removeItem("token");

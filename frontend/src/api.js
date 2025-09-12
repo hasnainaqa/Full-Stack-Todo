@@ -1,9 +1,7 @@
 import axios from "axios";
 
-
-
 const API = axios.create({
-  baseURL: "http://localhost:8000/api", 
+  baseURL: "http://localhost:8000/api",
 });
 
 API.interceptors.request.use(
@@ -14,7 +12,7 @@ API.interceptors.request.use(
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 API.interceptors.response.use(
@@ -22,10 +20,10 @@ API.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       localStorage.removeItem("token");
-      window.location.href = "/login"; 
+      window.location.href = "/login";
     }
     return Promise.reject(error);
-  }
+  },
 );
 
 export default API;

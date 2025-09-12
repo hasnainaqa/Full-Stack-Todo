@@ -3,7 +3,6 @@ import React, { useState } from "react";
 function AddTodo({ onClose, onSubmit, initialData = {}, mode = "add" }) {
   const [title, setTitle] = useState(initialData.title || "");
   const [description, setDescription] = useState(initialData.description || "");
-
   const handleSubmit = (e) => {
     e.preventDefault();
     onSubmit({ title, description });
@@ -15,7 +14,6 @@ function AddTodo({ onClose, onSubmit, initialData = {}, mode = "add" }) {
         <h3 className="text-lg font-bold mb-4">
           {mode === "add" ? "Add New Task" : "Edit Task"}
         </h3>
-
         <form onSubmit={handleSubmit} className="space-y-4">
           <input
             type="text"

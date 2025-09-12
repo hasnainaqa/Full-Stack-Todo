@@ -4,7 +4,6 @@ function EditTodo({ todo, onClose, onSubmit }) {
   const [title, setTitle] = useState(todo.title);
   const [description, setDescription] = useState(todo.description);
   const [status, setStatus] = useState(todo.status === "completed");
-
   const handleSubmit = (e) => {
     e.preventDefault();
     onSubmit({
@@ -17,14 +16,11 @@ function EditTodo({ todo, onClose, onSubmit }) {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50">
       <div className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-lg transform transition-all scale-100">
-        {/* Header */}
         <h3 className="text-2xl font-extrabold text-gray-800 mb-6 text-center">
           ✏️ Edit Task
         </h3>
 
-        {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Title */}
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-1">
               Title
@@ -37,8 +33,6 @@ function EditTodo({ todo, onClose, onSubmit }) {
               className="w-full border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-400 px-4 py-3 rounded-xl shadow-sm outline-none"
             />
           </div>
-
-          {/* Description */}
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-1">
               Description
@@ -50,8 +44,6 @@ function EditTodo({ todo, onClose, onSubmit }) {
               className="w-full border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-400 px-4 py-3 rounded-xl shadow-sm outline-none min-h-[100px]"
             />
           </div>
-
-          {/* Status */}
           <div className="flex items-center gap-3">
             <input
               type="checkbox"
@@ -64,8 +56,6 @@ function EditTodo({ todo, onClose, onSubmit }) {
               Mark as Completed
             </label>
           </div>
-
-          {/* Buttons */}
           <div className="flex justify-end gap-4 mt-6">
             <button
               type="button"
@@ -76,7 +66,7 @@ function EditTodo({ todo, onClose, onSubmit }) {
             </button>
             <button
               type="submit"
-              className="px-6 py-2 rounded-xl bg-[#52ff34] hover:bg-[#52ff34] transition-all text-black font-semibold shadow-md transition"
+              className="px-6 py-2 rounded-xl bg-[#52ff34] hover:bg-[#52ff34] transition-all text-black font-semibold shadow-md"
             >
               Update Task
             </button>
